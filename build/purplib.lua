@@ -1,10 +1,12 @@
 --[[
     Purp - Modern Roblox UI Library
-    Build: 2026-08-25 17:14 UTC
+    Build: 2026-08-25 17:22 UTC
     Modules: 21
 
     Loadstring / direct-load build. Returns the Purp table.
-        local Purp = loadstring(readfile("purplib.lua"))()
+        local Purp = loadstring(game:HttpGet(
+            "https://raw.githubusercontent.com/n7xRqLm4Wk9/purplib/main/build/purplib.lua"
+        ))()
 
     Source & documentation: https://github.com/n7xRqLm4Wk9/purplib
 --]]

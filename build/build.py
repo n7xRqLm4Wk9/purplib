@@ -8,7 +8,9 @@ absolute) which this script resolves and rewrites to an internal require.
 
 The resulting file returns the Purp library table:
 
-    local Purp = loadstring(readfile("purplib.lua"))()
+    local Purp = loadstring(game:HttpGet(
+        "https://raw.githubusercontent.com/n7xRqLm4Wk9/purplib/main/build/purplib.lua"
+    ))()
 
 Usage:
     python build.py [--output path]
@@ -88,7 +90,9 @@ HEADER = """\
     Modules: {count}
 
     Loadstring / direct-load build. Returns the Purp table.
-        local Purp = loadstring(readfile("purplib.lua"))()
+        local Purp = loadstring(game:HttpGet(
+            "https://raw.githubusercontent.com/n7xRqLm4Wk9/purplib/main/build/purplib.lua"
+        ))()
 
     Source & documentation: https://github.com/n7xRqLm4Wk9/purplib
 --]]

@@ -37,11 +37,18 @@ required).
 
    This writes `build/purplib.lua`.
 
-2. Load it from your executor:
+2. Load it straight from GitHub with `HttpGet` (the common Rayfield-style pattern):
 
    ```lua
-   local Purp = loadstring(readfile("purplib.lua"))()
+   -- Latest from main (after the PR is merged):
+   local Purp = loadstring(game:HttpGet("https://raw.githubusercontent.com/n7xRqLm4Wk9/purplib/main/build/purplib.lua"))()
+
+   -- Or pin to a specific branch/commit during development:
+   local Purp = loadstring(game:HttpGet("https://raw.githubusercontent.com/n7xRqLm4Wk9/purplib/arena/01a03983-purplib/build/purplib.lua"))()
    ```
+
+   > Executors with `HttpGet` support can use the URL directly. If your loader
+   > is file-based, build locally and use `loadstring(readfile("purplib.lua"))()`.
 
 3. Create a window and build your UI:
 
@@ -262,6 +269,10 @@ example/example.lua        # Full-featured test/demo script
 
 ## Building
 
+The pre-built, single-file bundle is committed at
+[`build/purplib.lua`](build/purplib.lua) and is what the raw `HttpGet` URL
+loads. Rebuild it whenever you edit anything under `src/`:
+
 ```bash
 python3 build/build.py                 # outputs build/purplib.lua
 python3 build/build.py -o out.lua      # custom output path
@@ -269,7 +280,8 @@ python3 build/build.py -o out.lua      # custom output path
 
 The build resolves every `require("Core/...")` / relative require in `src/`
 and rewrites them to an internal module registry. The result is a single file
-that returns the Purp table when loaded via `loadstring(...)()`.
+that returns the Purp table when loaded via `loadstring(game:HttpGet(url))()`
+or `loadstring(readfile("purplib.lua"))()`.
 
 ---
 
