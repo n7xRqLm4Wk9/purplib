@@ -29,28 +29,20 @@ required).
 
 ## Quick start
 
-1. Build the single-file bundle:
-
-   ```bash
-   python3 build/build.py
-   ```
-
-   This writes `build/purplib.lua`.
-
-2. Load it straight from GitHub with `HttpGet` (the common Rayfield-style pattern):
+1. Load the library straight from GitHub with `HttpGet` (the common
+   Rayfield-style pattern):
 
    ```lua
-   -- Latest from main (after the PR is merged):
-   local Purp = loadstring(game:HttpGet("https://raw.githubusercontent.com/n7xRqLm4Wk9/purplib/main/build/purplib.lua"))()
-
-   -- Or pin to a specific branch/commit during development:
-   local Purp = loadstring(game:HttpGet("https://raw.githubusercontent.com/n7xRqLm4Wk9/purplib/arena/01a03983-purplib/build/purplib.lua"))()
+   local Purp = loadstring(game:HttpGet(
+       "https://raw.githubusercontent.com/n7xRqLm4Wk9/purplib/arena/01a03983-purplib/build/purplib.lua"
+   ))()
    ```
 
-   > Executors with `HttpGet` support can use the URL directly. If your loader
-   > is file-based, build locally and use `loadstring(readfile("purplib.lua"))()`.
+   The pre-built bundle is committed at [`build/purplib.lua`](build/purplib.lua),
+   so no build step is needed to use Purp. If you'd rather load from a local
+   file, build the repo and use `loadstring(readfile("purplib.lua"))()`.
 
-3. Create a window and build your UI:
+2. Create a window and build your UI:
 
    ```lua
    local Window = Purp:CreateWindow({

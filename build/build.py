@@ -9,7 +9,7 @@ absolute) which this script resolves and rewrites to an internal require.
 The resulting file returns the Purp library table:
 
     local Purp = loadstring(game:HttpGet(
-        "https://raw.githubusercontent.com/n7xRqLm4Wk9/purplib/main/build/purplib.lua"
+        "https://raw.githubusercontent.com/n7xRqLm4Wk9/purplib/arena/01a03983-purplib/build/purplib.lua"
     ))()
 
 Usage:
@@ -91,7 +91,7 @@ HEADER = """\
 
     Loadstring / direct-load build. Returns the Purp table.
         local Purp = loadstring(game:HttpGet(
-            "https://raw.githubusercontent.com/n7xRqLm4Wk9/purplib/main/build/purplib.lua"
+            "https://raw.githubusercontent.com/n7xRqLm4Wk9/purplib/arena/01a03983-purplib/build/purplib.lua"
         ))()
 
     Source & documentation: https://github.com/n7xRqLm4Wk9/purplib

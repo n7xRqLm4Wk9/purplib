@@ -18,13 +18,8 @@
 --------------------------------------------------------------------
 -- Standard Rayfield-style loadstring from the raw GitHub file:
 local Purp = loadstring(game:HttpGet(
-    "https://raw.githubusercontent.com/n7xRqLm4Wk9/purplib/main/build/purplib.lua"
+    "https://raw.githubusercontent.com/n7xRqLm4Wk9/purplib/arena/01a03983-purplib/build/purplib.lua"
 ))()
-
--- During development you can pin to the branch instead:
--- local Purp = loadstring(game:HttpGet(
---     "https://raw.githubusercontent.com/n7xRqLm4Wk9/purplib/arena/01a03983-purplib/build/purplib.lua"
--- ))()
 
 --------------------------------------------------------------------
 -- 2. Create the main window
